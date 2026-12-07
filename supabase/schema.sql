@@ -52,3 +52,8 @@ create index if not exists matches_b on matches (person_b);
 -- server, which skips these rules; nobody can read the data from a browser.
 alter table people  enable row level security;
 alter table matches enable row level security;
+
+-- Newer Supabase projects don't give the API access to new tables automatically.
+-- Allow only the server's secret key (the service_role) to use them.
+grant usage on schema public to service_role;
+grant select, insert, update, delete on table public.people, public.matches to service_role;
