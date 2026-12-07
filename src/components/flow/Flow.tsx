@@ -131,10 +131,10 @@ export function Flow({ shareUrl }: { shareUrl: string }) {
               {statusLink ? (
                 <>
                   <ShareBox url={statusLink} copyOnly compact />
-                  <p className="link-help">Save it to check on your match anytime. We emailed it too, so check spam if it&apos;s not in your inbox.</p>
+                  <p className="link-help">We&apos;ll email you as soon as we find a match. Save this link to check your status anytime. We emailed it too, so check spam if it&apos;s not in your inbox.</p>
                 </>
               ) : (
-                <p className="link-help">You&apos;d already signed up with this email, so we sent your status link there again. Check spam if it&apos;s not in your inbox.</p>
+                <p className="link-help">You&apos;d already signed up with this email, so we sent your status link there again. We&apos;ll email you as soon as we find a match. Check spam if it&apos;s not in your inbox.</p>
               )}
             </section>
             <section className="link-block">
