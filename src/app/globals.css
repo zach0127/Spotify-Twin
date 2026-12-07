@@ -236,8 +236,8 @@ img { display: block; }
 
 /* ---------- share ---------- */
 .share { display: flex; gap: 8px; }
-.share .input { flex: 1; display: flex; align-items: center; height: 44px; color: var(--ink); }
-@media (max-width: 600px) { .share { flex-direction: column; } .share .btn { width: 100%; } }
+.share .input { flex: 1; display: flex; align-items: center; height: 44px; min-height: 44px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; color: var(--ink); }
+@media (max-width: 600px) { .share { flex-direction: column; } .share .input { flex: none; height: 44px; } .share .btn { width: 100%; } }
 
 /* ---------- match ---------- */
 .kv { display: grid; grid-template-columns: 120px 1fr; align-items: center; padding: 12px 0; border-bottom: 1px solid #333; font-size: 15px; }
