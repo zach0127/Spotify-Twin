@@ -20,6 +20,8 @@ create table if not exists people (
   self_country     text not null,
   self_age         int  not null,
   self_joined      text,                        -- 'YYYY-MM', optional
+  self_lat         double precision,            -- map position of the city, for "nearby" matching
+  self_lng         double precision,
 
   -- What their Wrapped twin slides say about their twin
   twin_star_sign   text not null,
@@ -28,13 +30,21 @@ create table if not exists people (
   twin_country     text not null,
   twin_age         int  not null,
   twin_joined      text,                        -- 'YYYY-MM'
+  twin_lat         double precision,
+  twin_lng         double precision,
   twin_listens     text,
   twin_genre       text,
   twin_artists     text[] not null default '{}'
 );
 
-create index if not exists people_self_lookup
-  on people (self_city_key, self_country, self_age, self_star_sign);
+-- Added later: safe to run again on an existing database.
+alter table people add column if not exists self_lat double precision;
+alter table people add column if not exists self_lng double precision;
+alter table people add column if not exists twin_lat double precision;
+alter table people add column if not exists twin_lng double precision;
+
+drop index if exists people_self_lookup;
+create index if not exists people_age_sign on people (self_age, self_star_sign);
 
 create table if not exists matches (
   id           uuid primary key default gen_random_uuid(),

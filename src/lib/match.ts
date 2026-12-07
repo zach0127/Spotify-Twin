@@ -1,14 +1,22 @@
 import "server-only";
 import { getStore, type Match, type Person } from "./db";
+import { isNearby } from "./geo";
+
+/** Location: within MATCH_RADIUS_MILES when both places were found on the map, otherwise the exact same city. */
+function sameArea(twinOf: Person, self: Person): boolean {
+  if (twinOf.twin_lat != null && twinOf.twin_lng != null && self.self_lat != null && self.self_lng != null) {
+    return isNearby({ lat: twinOf.twin_lat, lng: twinOf.twin_lng }, { lat: self.self_lat, lng: self.self_lng });
+  }
+  return twinOf.twin_city_key === self.self_city_key && twinOf.twin_country === self.self_country;
+}
 
 /**
- * Exact matching, both ways:
- *  - A's twin slide must describe B exactly (city, country, age, star sign, and joined month if B gave one), and
- *  - B's twin slide must describe A exactly.
+ * Matching, both ways:
+ *  - A's twin slide must describe B (same area, exact age, exact star sign, and exact joined month if B gave one), and
+ *  - B's twin slide must describe A.
  */
 function describes(twinOf: Person, self: Person): boolean {
-  if (twinOf.twin_city_key !== self.self_city_key) return false;
-  if (twinOf.twin_country !== self.self_country) return false;
+  if (!sameArea(twinOf, self)) return false;
   if (twinOf.twin_age !== self.self_age) return false;
   if (twinOf.twin_star_sign !== self.self_star_sign) return false;
   if (self.self_joined && twinOf.twin_joined && self.self_joined !== twinOf.twin_joined) return false;
@@ -31,8 +39,6 @@ export async function findTwin(me: Person): Promise<{ match: Match; twin: Person
   const pastIds = new Set(mine.map((m) => otherId(m, me.id)));
 
   const candidates = await store.peopleWithSelf({
-    cityKey: me.twin_city_key,
-    country: me.twin_country,
     age: me.twin_age,
     starSign: me.twin_star_sign,
   });

@@ -393,7 +393,7 @@ export function Upload({ onDone, onManual }: { onDone: (twin: TwinData) => void;
         </div>
       </div>
       {notice && <p className="inline-error center">{notice}</p>}
-      {!bad && !showMissing && (
+      {!bad && !showMissing && items.length === MAX && (
         <button className="btn full" onClick={next} disabled={busy}>
           {failed ? "Try Again →" : "Next →"}
         </button>

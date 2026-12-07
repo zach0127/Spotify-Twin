@@ -16,12 +16,16 @@ export type Person = {
   self_country: string;
   self_age: number;
   self_joined: string | null;
+  self_lat: number | null;
+  self_lng: number | null;
   twin_star_sign: string;
   twin_city: string;
   twin_city_key: string;
   twin_country: string;
   twin_age: number;
   twin_joined: string | null;
+  twin_lat: number | null;
+  twin_lng: number | null;
   twin_listens: string | null;
   twin_genre: string | null;
   twin_artists: string[];
@@ -43,8 +47,8 @@ export interface Store {
   personByToken(token: string): Promise<Person | null>;
   personByEmail(email: string): Promise<Person | null>;
   personById(id: string): Promise<Person | null>;
-  /** People whose own profile exactly equals the given twin description. */
-  peopleWithSelf(q: { cityKey: string; country: string; age: number; starSign: string }): Promise<Person[]>;
+  /** People whose own age and star sign equal the given twin description (location is checked afterwards). */
+  peopleWithSelf(q: { age: number; starSign: string }): Promise<Person[]>;
   matchesFor(personId: string): Promise<Match[]>;
   insertMatch(a: string, b: string): Promise<Match>;
   reportMatch(matchId: string, by: string): Promise<void>;
@@ -74,15 +78,13 @@ class SupabaseStore implements Store {
   async personById(id: string) {
     return this.one(await this.db.from("people").select().eq("id", id).maybeSingle<Person>());
   }
-  async peopleWithSelf(q: { cityKey: string; country: string; age: number; starSign: string }) {
+  async peopleWithSelf(q: { age: number; starSign: string }) {
     const res = await this.db
       .from("people")
       .select()
-      .eq("self_city_key", q.cityKey)
-      .eq("self_country", q.country)
       .eq("self_age", q.age)
       .eq("self_star_sign", q.starSign)
-      .limit(200);
+      .limit(5000);
     return (this.one(res) as Person[] | null) ?? [];
   }
   async matchesFor(personId: string) {
@@ -126,10 +128,8 @@ class MemoryStore implements Store {
   async personByToken(token: string) { return this.m.people.find((p) => p.token === token) ?? null; }
   async personByEmail(email: string) { return this.m.people.find((p) => p.email === email) ?? null; }
   async personById(id: string) { return this.m.people.find((p) => p.id === id) ?? null; }
-  async peopleWithSelf(q: { cityKey: string; country: string; age: number; starSign: string }) {
-    return this.m.people.filter(
-      (p) => p.self_city_key === q.cityKey && p.self_country === q.country && p.self_age === q.age && p.self_star_sign === q.starSign,
-    );
+  async peopleWithSelf(q: { age: number; starSign: string }) {
+    return this.m.people.filter((p) => p.self_age === q.age && p.self_star_sign === q.starSign);
   }
   async matchesFor(personId: string) {
     return this.m.matches

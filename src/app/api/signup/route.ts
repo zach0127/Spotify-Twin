@@ -4,6 +4,7 @@ import { z } from "zod";
 import { COUNTRIES, STAR_SIGNS } from "@/lib/constants";
 import { getStore } from "@/lib/db";
 import { sendMatchFound, sendStatusLink } from "@/lib/email";
+import { geocode } from "@/lib/geo";
 import { findTwin } from "@/lib/match";
 import { cityKey, cleanInstagram, isEmail, joinedKey } from "@/lib/normalize";
 import { allow, clientIp } from "@/lib/ratelimit";
@@ -71,6 +72,8 @@ async function handle(req: Request) {
     return NextResponse.json({ status: "waiting" });
   }
 
+  const [selfPoint, twinPoint] = await Promise.all([geocode(self.city, self.country), geocode(twin.city, twin.country)]);
+
   const person = await store.insertPerson({
     token: randomBytes(24).toString("base64url"),
     email,
@@ -83,12 +86,16 @@ async function handle(req: Request) {
     self_country: self.country,
     self_age: self.age,
     self_joined: joinedKey(self.joinedMonth, self.joinedYear),
+    self_lat: selfPoint?.lat ?? null,
+    self_lng: selfPoint?.lng ?? null,
     twin_star_sign: twin.starSign,
     twin_city: twin.city,
     twin_city_key: cityKey(twin.city),
     twin_country: twin.country,
     twin_age: twin.age,
     twin_joined: joinedKey(twin.joinedMonth, twin.joinedYear),
+    twin_lat: twinPoint?.lat ?? null,
+    twin_lng: twinPoint?.lng ?? null,
     twin_listens: twin.listens || null,
     twin_genre: twin.genre || null,
     twin_artists: twin.artists,
