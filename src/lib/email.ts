@@ -49,7 +49,7 @@ function artistsCard(artists: Artist[], genre: string | null) {
   </div>`;
 }
 
-const SENDER_NAME = "Find Your Music Twin 2026";
+const SENDER_NAME = "Find Your Audio Twin 2026";
 
 /** EMAIL_FROM can be a bare address (the name above is added) or a full "Name <address>". */
 function fromHeader() {
