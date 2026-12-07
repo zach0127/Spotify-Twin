@@ -1,8 +1,8 @@
 "use client";
 import { useEffect, useState } from "react";
 
-/** Copy Link on desktop, the phone's own share sheet on mobile. */
-export function ShareBox({ url }: { url: string }) {
+/** Copy Link on desktop, the phone's own share sheet on mobile. `copyOnly` always copies (for private links). */
+export function ShareBox({ url, copyOnly = false }: { url: string; copyOnly?: boolean }) {
   const [copied, setCopied] = useState(false);
   const [mobileShare, setMobileShare] = useState(false);
   const display = url.replace(/^https?:\/\//, "");
@@ -14,7 +14,7 @@ export function ShareBox({ url }: { url: string }) {
   }, []);
 
   async function onClick() {
-    if (mobileShare) {
+    if (mobileShare && !copyOnly) {
       try {
         await navigator.share({ title: "Find Your Audio Twin", text: "Find your audio twin from Spotify Wrapped 👯", url });
         return;
@@ -29,9 +29,9 @@ export function ShareBox({ url }: { url: string }) {
 
   return (
     <div className="share">
-      <div className="input" aria-label="Site link">{display}</div>
+      <div className="input" aria-label={copyOnly ? "Your status link" : "Site link"}><span className="ellipsis">{display}</span></div>
       <button type="button" className="btn sm" style={{ height: 44 }} onClick={onClick}>
-        {copied ? "Link Copied ✓" : mobileShare ? "Share Link" : "Copy Link"}
+        {copied ? "Link Copied ✓" : mobileShare && !copyOnly ? "Share Link" : "Copy Link"}
       </button>
     </div>
   );

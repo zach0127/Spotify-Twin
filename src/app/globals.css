@@ -242,7 +242,8 @@ img { display: block; }
 
 /* ---------- share ---------- */
 .share { display: flex; gap: 8px; }
-.share .input { flex: 1; display: flex; align-items: center; height: 44px; min-height: 44px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; color: var(--ink); }
+.share .ellipsis { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; user-select: all; }
+.share .input { min-width: 0;  flex: 1; display: flex; align-items: center; height: 44px; min-height: 44px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; color: var(--ink); }
 @media (max-width: 600px) { .share { flex-direction: column; } .share .input { flex: none; height: 44px; } .share .btn { width: 100%; } }
 
 /* ---------- match ---------- */

@@ -69,7 +69,8 @@ async function handle(req: Request) {
   const existing = await store.personByEmail(email);
   if (existing) {
     await sendStatusLink(existing);
-    return NextResponse.json({ status: "waiting" });
+    // No token here: showing it would let anyone see a stranger's status page by typing their email.
+    return NextResponse.json({ status: "waiting", existing: true });
   }
 
   const [selfPoint, twinPoint] = await Promise.all([geocode(self.city, self.country), geocode(twin.city, twin.country)]);
@@ -108,5 +109,5 @@ async function handle(req: Request) {
     await Promise.all([sendMatchFound(person, found.twin), sendMatchFound(found.twin, person)]);
     return NextResponse.json({ status: "matched", token: person.token });
   }
-  return NextResponse.json({ status: "waiting" });
+  return NextResponse.json({ status: "waiting", token: person.token });
 }

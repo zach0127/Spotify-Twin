@@ -22,6 +22,7 @@ export function Flow({ shareUrl }: { shareUrl: string }) {
   const [submitting, setSubmitting] = useState(false);
   const [serverError, setServerError] = useState("");
   const [ready, setReady] = useState(false);
+  const [statusLink, setStatusLink] = useState("");
 
   // Keep progress if the page is refreshed (screenshots themselves are never stored).
   useEffect(() => {
@@ -67,7 +68,10 @@ export function Flow({ shareUrl }: { shareUrl: string }) {
       if (!res.ok) throw new Error(body.error || "Something went wrong. Please try again.");
       sessionStorage.removeItem(KEY);
       if (body.status === "matched" && body.token) router.push(`/s/${body.token}`);
-      else go("done");
+      else {
+        setStatusLink(body.token ? `${window.location.origin}/s/${body.token}` : "");
+        go("done");
+      }
     } catch (err) {
       setServerError(err instanceof Error ? err.message : "Something went wrong. Please try again.");
     } finally {
@@ -122,8 +126,19 @@ export function Flow({ shareUrl }: { shareUrl: string }) {
           <div className="emoji" aria-hidden>🫶</div>
           <Title main="Thanks, You're In." dim="We'll Email You on a Match." />
           <div className="card solid stack">
+            <div className="card-title">Your status link</div>
+            {statusLink ? (
+              <>
+                <p className="small" style={{ lineHeight: 1.5 }}>Save this link to check on your match anytime. We emailed it too, but if it doesn&apos;t show up, check your spam folder.</p>
+                <ShareBox url={statusLink} copyOnly />
+              </>
+            ) : (
+              <p className="small" style={{ lineHeight: 1.5 }}>You&apos;d already signed up with this email, so we sent your status link there again. If it doesn&apos;t show up, check your spam folder.</p>
+            )}
+          </div>
+          <div className="card solid stack">
             <div className="card-title">We&apos;ll email you once we find a match.</div>
-            <p className="small" style={{ lineHeight: 1.5 }}>We also sent you a link to check your status anytime. Meanwhile, share the link so more listeners join. The more people upload, the sooner you match.</p>
+            <p className="small" style={{ lineHeight: 1.5 }}>Meanwhile, share the site so more listeners join. The more people upload, the sooner you match.</p>
             <ShareBox url={shareUrl} />
           </div>
         </>
