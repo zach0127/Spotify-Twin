@@ -125,21 +125,23 @@ export function Flow({ shareUrl }: { shareUrl: string }) {
         <>
           <div className="emoji" aria-hidden>🫶</div>
           <Title main="Thanks, You're In." dim="We'll Email You on a Match." />
-          <div className="card solid stack">
-            <div className="card-title">Your status link</div>
-            {statusLink ? (
-              <>
-                <p className="small" style={{ lineHeight: 1.5 }}>Save this link to check on your match anytime. We emailed it too, but if it doesn&apos;t show up, check your spam folder.</p>
-                <ShareBox url={statusLink} copyOnly />
-              </>
-            ) : (
-              <p className="small" style={{ lineHeight: 1.5 }}>You&apos;d already signed up with this email, so we sent your status link there again. If it doesn&apos;t show up, check your spam folder.</p>
-            )}
-          </div>
-          <div className="card solid stack">
-            <div className="card-title">We&apos;ll email you once we find a match.</div>
-            <p className="small" style={{ lineHeight: 1.5 }}>Meanwhile, share the site so more listeners join. The more people upload, the sooner you match.</p>
-            <ShareBox url={shareUrl} />
+          <div className="card solid link-card">
+            <section className="link-block">
+              <div className="link-label">🔒 Your status link · just for you</div>
+              {statusLink ? (
+                <>
+                  <ShareBox url={statusLink} copyOnly compact />
+                  <p className="link-help">Save it to check on your match anytime. We emailed it too, so check spam if it&apos;s not in your inbox.</p>
+                </>
+              ) : (
+                <p className="link-help">You&apos;d already signed up with this email, so we sent your status link there again. Check spam if it&apos;s not in your inbox.</p>
+              )}
+            </section>
+            <section className="link-block">
+              <div className="link-label">👯 Invite friends</div>
+              <ShareBox url={shareUrl} compact />
+              <p className="link-help">The more people join, the sooner you match.</p>
+            </section>
           </div>
         </>
       )}

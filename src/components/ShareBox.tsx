@@ -2,7 +2,7 @@
 import { useEffect, useState } from "react";
 
 /** Copy Link on desktop, the phone's own share sheet on mobile. `copyOnly` always copies (for private links). */
-export function ShareBox({ url, copyOnly = false }: { url: string; copyOnly?: boolean }) {
+export function ShareBox({ url, copyOnly = false, compact = false }: { url: string; copyOnly?: boolean; compact?: boolean }) {
   const [copied, setCopied] = useState(false);
   const [mobileShare, setMobileShare] = useState(false);
   const display = url.replace(/^https?:\/\//, "");
@@ -28,10 +28,10 @@ export function ShareBox({ url, copyOnly = false }: { url: string; copyOnly?: bo
   }
 
   return (
-    <div className="share">
+    <div className={compact ? "share compact" : "share"}>
       <div className="input" aria-label={copyOnly ? "Your status link" : "Site link"}><span className="ellipsis">{display}</span></div>
       <button type="button" className="btn sm" style={{ height: 44 }} onClick={onClick}>
-        {copied ? "Link Copied ✓" : mobileShare && !copyOnly ? "Share Link" : "Copy Link"}
+        {copied ? (compact ? "Copied ✓" : "Link Copied ✓") : mobileShare && !copyOnly ? (compact ? "Share" : "Share Link") : (compact ? "Copy" : "Copy Link")}
       </button>
     </div>
   );
