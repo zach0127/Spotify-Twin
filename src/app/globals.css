@@ -242,8 +242,16 @@ img { display: block; }
 
 /* ---------- share ---------- */
 .share { display: flex; gap: 8px; }
-.share .input { flex: 1; display: flex; align-items: center; height: 44px; min-height: 44px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; color: var(--ink); }
-@media (max-width: 600px) { .share { flex-direction: column; } .share .input { flex: none; height: 44px; } .share .btn { width: 100%; } }
+.share .ellipsis { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; user-select: all; }
+.share .input { min-width: 0;  flex: 1; display: flex; align-items: center; height: 44px; min-height: 44px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; color: var(--ink); }
+@media (max-width: 600px) { .share:not(.compact) { flex-direction: column; } .share:not(.compact) .input { flex: none; height: 44px; } .share:not(.compact) .btn { width: 100%; } }
+/* One card holding the private status link and the public invite link. */
+.link-card { padding: 0; }
+.link-block { padding: 16px; display: flex; flex-direction: column; gap: 8px; }
+.link-block + .link-block { border-top: 1px solid #333; }
+.link-label { font-size: 13px; font-weight: 500; color: var(--ink); }
+.link-help { font-size: 13px; line-height: 1.45; color: var(--ink-2); }
+.share.compact .btn { min-width: 84px; }
 
 /* ---------- match ---------- */
 .kv { display: grid; grid-template-columns: 120px 1fr; align-items: center; padding: 12px 0; border-bottom: 1px solid #333; font-size: 15px; }

@@ -22,6 +22,7 @@ export function Flow({ shareUrl }: { shareUrl: string }) {
   const [submitting, setSubmitting] = useState(false);
   const [serverError, setServerError] = useState("");
   const [ready, setReady] = useState(false);
+  const [statusLink, setStatusLink] = useState("");
 
   // Keep progress if the page is refreshed (screenshots themselves are never stored).
   useEffect(() => {
@@ -67,7 +68,10 @@ export function Flow({ shareUrl }: { shareUrl: string }) {
       if (!res.ok) throw new Error(body.error || "Something went wrong. Please try again.");
       sessionStorage.removeItem(KEY);
       if (body.status === "matched" && body.token) router.push(`/s/${body.token}`);
-      else go("done");
+      else {
+        setStatusLink(body.token ? `${window.location.origin}/s/${body.token}` : "");
+        go("done");
+      }
     } catch (err) {
       setServerError(err instanceof Error ? err.message : "Something went wrong. Please try again.");
     } finally {
@@ -121,10 +125,23 @@ export function Flow({ shareUrl }: { shareUrl: string }) {
         <>
           <div className="emoji" aria-hidden>🫶</div>
           <Title main="Thanks, You're In." dim="We'll Email You on a Match." />
-          <div className="card solid stack">
-            <div className="card-title">We&apos;ll email you once we find a match.</div>
-            <p className="small" style={{ lineHeight: 1.5 }}>We also sent you a link to check your status anytime. Meanwhile, share the link so more listeners join. The more people upload, the sooner you match.</p>
-            <ShareBox url={shareUrl} />
+          <div className="card solid link-card">
+            <section className="link-block">
+              <div className="link-label">🔒 Your status link · just for you</div>
+              {statusLink ? (
+                <>
+                  <ShareBox url={statusLink} copyOnly compact />
+                  <p className="link-help">We&apos;ll email you as soon as we find a match. Save this link to check your status anytime. We emailed it too, so check spam if it&apos;s not in your inbox.</p>
+                </>
+              ) : (
+                <p className="link-help">You&apos;d already signed up with this email, so we sent your status link there again. We&apos;ll email you as soon as we find a match. Check spam if it&apos;s not in your inbox.</p>
+              )}
+            </section>
+            <section className="link-block">
+              <div className="link-label">👯 Invite friends</div>
+              <ShareBox url={shareUrl} compact />
+              <p className="link-help">The more people join, the sooner you match.</p>
+            </section>
           </div>
         </>
       )}
