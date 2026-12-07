@@ -152,7 +152,10 @@ export function Upload({ onDone, onManual }: { onDone: (twin: TwinData) => void;
 
   // Once everything is read and revealed, continue or stop on a problem.
   const problem = !!failed || badIdx >= 0 || missing.length > 0;
-  const finish = useEffectEvent(() => onDone({ ...emptyTwin(), ...merged }));
+  const finish = useEffectEvent(() => {
+    setRunning(false); // so coming Back shows the added screenshots again
+    onDone({ ...emptyTwin(), ...merged });
+  });
   useEffect(() => {
     if (!running || busy) return;
     if (problem) {
@@ -275,7 +278,7 @@ export function Upload({ onDone, onManual }: { onDone: (twin: TwinData) => void;
     return (
       <>
         {fileInput}
-        <Steps step={1} />
+        <Steps step={1} back="/" />
         <Title main="Upload Your Screenshots." dim="We Need These Two." />
         <div className={`card dashed${drag ? " drag" : ""}`} {...dropProps}>
           <div className="samples">
@@ -326,7 +329,7 @@ export function Upload({ onDone, onManual }: { onDone: (twin: TwinData) => void;
   return (
     <>
       {fileInput}
-      <Steps step={1} />
+      <Steps step={1} back="/" />
       <Title main={title} dim={bad ? "We Need These Two." : undefined} />
       {bad && (
         <div className="banner error" role="alert">

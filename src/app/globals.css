@@ -115,6 +115,8 @@ img { display: block; }
 
 /* ---------- progress / step ---------- */
 .steps { display: flex; flex-direction: column; gap: 12px; margin-bottom: 8px; }
+.steps .back { align-self: flex-start; font-size: 14px; color: var(--ink-2); padding: 4px 0; text-decoration: none; }
+.steps .back:hover { color: var(--ink); }
 .step-pill { align-self: flex-start; background: var(--accent-tint); color: var(--accent); font-size: 13px; padding: 5px 12px; border-radius: 999px; }
 .bars { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
 .bars span { height: 4px; border-radius: 4px; background: #2e2e2e; }
