@@ -163,8 +163,9 @@ export function getStore(): Store {
   if (isDemo()) {
     store = new MemoryStore();
   } else {
-    const url = process.env.SUPABASE_URL;
-    const key = process.env.SUPABASE_SECRET_KEY;
+    // Accept the URL with or without a trailing "/rest/v1/" (Supabase shows it both ways).
+    const url = process.env.SUPABASE_URL?.trim().replace(/\/+$/, "").replace(/\/rest\/v1$/, "");
+    const key = process.env.SUPABASE_SECRET_KEY?.trim();
     if (!url || !key) throw new Error("SUPABASE_URL and SUPABASE_SECRET_KEY must be set (see README).");
     store = new SupabaseStore(createClient(url, key, { auth: { persistSession: false } }));
   }
