@@ -4,11 +4,11 @@ import "./globals.css";
 import { Analytics } from "@vercel/analytics/next";
 
 export const metadata: Metadata = {
-  title: "Find Your Spotify Twin",
-  description: "Upload your two Wrapped twin slides and we'll help you find your music twin out there.",
+  title: "Find Your Audio Twin",
+  description: "Upload your two Wrapped twin slides and we'll help you find your audio twin out there.",
   openGraph: {
-    title: "Find Your Spotify Twin",
-    description: "Your Spotify twin is out there. Let's go find them.",
+    title: "Find Your Audio Twin",
+    description: "Your audio twin is out there. Let's go find them.",
   },
 };
 

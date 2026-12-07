@@ -21,7 +21,7 @@ export function LinkNotFound() {
     <Notice emoji="🤔" title="Link Not Found." dim="It May Have Been Deleted.">
       <p className="card-title">This status link doesn&apos;t match anyone in our list.</p>
       <p className="small">If you deleted your data, you can always sign up again.</p>
-      <Link href="/" className="btn full">Find My Spotify Twin</Link>
+      <Link href="/" className="btn full">Find My Audio Twin</Link>
     </Notice>
   );
 }

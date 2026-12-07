@@ -16,7 +16,7 @@ export function ShareBox({ url }: { url: string }) {
   async function onClick() {
     if (mobileShare) {
       try {
-        await navigator.share({ title: "Find Your Spotify Twin", text: "Find your Spotify twin from Wrapped 👯", url });
+        await navigator.share({ title: "Find Your Audio Twin", text: "Find your audio twin from Spotify Wrapped 👯", url });
         return;
       } catch {
         // cancelled or failed: fall through to copying
