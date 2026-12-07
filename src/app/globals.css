@@ -29,8 +29,11 @@ a { color: inherit; }
 img { display: block; }
 
 /* ---------- background ripple glow ---------- */
+/* The glow is wider than the screen. Clipping it in a fixed, screen-sized box stops iPhone Safari
+   from treating the page as wider than the screen (which pushed cards off the right edge). */
+.glow-clip { position: fixed; inset: 0; overflow: hidden; pointer-events: none; z-index: 0; }
 .glow {
-  position: fixed;
+  position: absolute;
   left: 50%;
   bottom: -46vh;
   width: max(1500px, 140vw);
@@ -87,7 +90,7 @@ img { display: block; }
   .h1 { font-size: 30px; }
   .h1.xl { font-size: 38px; }
   .page { padding: 40px 20px 64px; justify-content: flex-start; }
-  .page.mid { justify-content: center; }
+  .page.mid, .page:has(> .col.done) { justify-content: center; }
   .kv { grid-template-columns: 96px 1fr; }
 }
 
@@ -130,6 +133,7 @@ img { display: block; }
 .card.danger { border-color: var(--danger); background: var(--danger-tint); }
 .card-head { display: flex; justify-content: space-between; gap: 12px; font-size: 13px; color: var(--ink-2); margin-bottom: 12px; }
 .card-title { font-size: 15px; font-weight: 500; }
+.stack > .card-title + .small { margin-top: -8px; } /* 8px between a card title and its text */
 
 .banner { display: flex; gap: 14px; align-items: flex-start; padding: 16px; border-radius: var(--radius); }
 .banner.error { background: var(--danger-tint); }

@@ -25,7 +25,12 @@ function shell(opts: { overline: string; emoji: string; title: string; subtitle:
 }
 
 function button(href: string, label: string) {
-  return `<a href="${href}" style="display:block;margin-top:24px;background:#ffffff;color:#000000;text-decoration:none;text-align:center;font-size:16px;font-weight:500;border-radius:999px;padding:15px 20px;">${label} &rarr;</a>`;
+  // "Bulletproof" button: the color sits on a table cell (bgcolor + style), because some mail apps
+  // drop backgrounds on links, which left black text on the dark card.
+  return `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin-top:24px;border-collapse:separate;"><tr>
+  <td align="center" bgcolor="#ffffff" style="background-color:#ffffff;border-radius:999px;">
+    <a href="${href}" target="_blank" style="display:block;padding:15px 20px;font-family:${FONT};font-size:16px;font-weight:600;line-height:20px;color:#000000;text-decoration:none;border-radius:999px;"><span style="color:#000000;">${label} &rarr;</span></a>
+  </td></tr></table>`;
 }
 
 function artistsCard(artists: Artist[], genre: string | null) {
