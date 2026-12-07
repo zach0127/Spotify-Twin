@@ -44,6 +44,14 @@ function artistsCard(artists: Artist[], genre: string | null) {
   </div>`;
 }
 
+const SENDER_NAME = "Find Your Music Twin 2026";
+
+/** EMAIL_FROM can be a bare address (the name above is added) or a full "Name <address>". */
+function fromHeader() {
+  const from = process.env.EMAIL_FROM?.trim() || "onboarding@resend.dev";
+  return from.includes("<") ? from : `${SENDER_NAME} <${from}>`;
+}
+
 async function send(to: Person, subject: string, html: string) {
   if (to.unsubscribed) return;
   const unsub = `${siteUrl()}/u/${to.token}`;
@@ -53,7 +61,7 @@ async function send(to: Person, subject: string, html: string) {
   }
   const resend = new Resend(process.env.RESEND_API_KEY);
   const { error } = await resend.emails.send({
-    from: process.env.EMAIL_FROM || "onboarding@resend.dev",
+    from: fromHeader(),
     to: to.email,
     subject,
     html,
