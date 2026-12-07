@@ -27,15 +27,18 @@ function validate(s: SelfData, confirm: string): Errors {
 }
 
 export function AboutYou({
-  value, onChange, onSubmit, submitting, serverError,
+  value, onChange, onSubmit, submitting, serverError, confirm, onConfirm, onBack,
 }: {
   value: SelfData;
   onChange: (s: SelfData) => void;
   onSubmit: () => void;
   submitting: boolean;
   serverError: string;
+  confirm: string;
+  onConfirm: (v: string) => void;
+  onBack: () => void;
 }) {
-  const [confirm, setConfirm] = useState("");
+  const setConfirm = onConfirm;
   const [tried, setTried] = useState(false);
   const errors = tried ? validate(value, confirm) : {};
   const set = (p: Partial<SelfData>) => onChange({ ...value, ...p });
@@ -51,7 +54,7 @@ export function AboutYou({
         if (Object.keys(validate(value, confirm)).length === 0) onSubmit();
       }}
     >
-      <Steps step={3} />
+      <Steps step={3} back={onBack} />
       <Title main="Now, About You." dim="Your Twin Is Looking Too." />
 
       <div className={`card solid consent${errors.consent ? " danger" : ""}`}>

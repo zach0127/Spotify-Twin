@@ -17,6 +17,7 @@ export function Flow({ shareUrl }: { shareUrl: string }) {
   const [twin, setTwin] = useState<TwinData>(emptyTwin);
   const [original, setOriginal] = useState<TwinData | undefined>();
   const [self, setSelf] = useState<SelfData>(emptySelf);
+  const [confirmEmail, setConfirmEmail] = useState("");
   const [twinErrors, setTwinErrors] = useState<TwinErrors>({});
   const [submitting, setSubmitting] = useState(false);
   const [serverError, setServerError] = useState("");
@@ -78,16 +79,17 @@ export function Flow({ shareUrl }: { shareUrl: string }) {
 
   return (
     <div className="col">
-      {stage === "upload" && (
+      {/* Kept mounted (just hidden) so Back from Confirm still shows the added screenshots. */}
+      <div style={{ display: stage === "upload" ? "contents" : "none" }}>
         <Upload
           onManual={() => go("manual")}
           onDone={(t) => { setTwin(t); setOriginal(t); setTwinErrors({}); go("confirm"); }}
         />
-      )}
+      </div>
 
       {stage === "manual" && (
         <>
-          <Steps step={1} />
+          <Steps step={1} back={() => go("upload")} />
           <Title main="Enter It Yourself." dim="Copy It From Your Wrapped." />
           <div className="overline">All fields required</div>
           <TwinForm key="manual" mode="manual" value={twin} onChange={setTwin} errors={twinErrors} />
@@ -98,7 +100,7 @@ export function Flow({ shareUrl }: { shareUrl: string }) {
 
       {stage === "confirm" && (
         <>
-          <Steps step={2} />
+          <Steps step={2} back={() => go("upload")} />
           <Title main="Here's What We Read." dim="Double Check Everything." />
           <TwinForm key="confirm" mode="confirm" value={twin} original={original} onChange={setTwin} errors={twinErrors} />
           <button className="btn full" onClick={() => checkTwin("about")}>Looks Right →</button>
@@ -107,7 +109,12 @@ export function Flow({ shareUrl }: { shareUrl: string }) {
       )}
 
       {stage === "about" && (
-        <AboutYou value={self} onChange={setSelf} onSubmit={submit} submitting={submitting} serverError={serverError} />
+        <AboutYou
+          value={self}
+          onChange={setSelf}
+          confirm={confirmEmail}
+          onConfirm={setConfirmEmail}
+          onBack={() => go(original ? "confirm" : "manual")} onSubmit={submit} submitting={submitting} serverError={serverError} />
       )}
 
       {stage === "done" && (
