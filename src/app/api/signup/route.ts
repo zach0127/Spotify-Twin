@@ -40,6 +40,18 @@ const Body = z.object({
 });
 
 export async function POST(req: Request) {
+  try {
+    return await handle(req);
+  } catch (err) {
+    console.error("signup failed:", err);
+    return NextResponse.json(
+      { error: "We couldn't save your details right now. Please try again in a minute." },
+      { status: 500 },
+    );
+  }
+}
+
+async function handle(req: Request) {
   if (!allow(`signup:${clientIp(req)}`, 10, 60 * 60 * 1000)) {
     return NextResponse.json({ error: "Too many sign-ups from here. Try again later." }, { status: 429 });
   }
