@@ -130,6 +130,7 @@ img { display: block; }
 .card.danger { border-color: var(--danger); background: var(--danger-tint); }
 .card-head { display: flex; justify-content: space-between; gap: 12px; font-size: 13px; color: var(--ink-2); margin-bottom: 12px; }
 .card-title { font-size: 15px; font-weight: 500; }
+.stack > .card-title + .small { margin-top: -8px; } /* 8px between a card title and its text */
 
 .banner { display: flex; gap: 14px; align-items: flex-start; padding: 16px; border-radius: var(--radius); }
 .banner.error { background: var(--danger-tint); }
