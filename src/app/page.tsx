@@ -14,7 +14,7 @@ export default function Landing() {
           help you find your music twin out there!
         </p>
         <Link href="/start" className="btn fit">Find My Spotify Twin →</Link>
-        <p className="small">Free · Takes 20 seconds · No account</p>
+        <p className="small">Free · No account</p>
       </div>
     </main>
   );
