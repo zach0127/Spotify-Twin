@@ -5,7 +5,7 @@ import { getStore } from "@/lib/db";
 import { deleteMyData, unsubscribe } from "../../actions";
 
 export const dynamic = "force-dynamic";
-export const metadata: Metadata = { title: "Unsubscribe · Find Your Spotify Twin", robots: { index: false } };
+export const metadata: Metadata = { title: "Unsubscribe · Find Your Audio Twin", robots: { index: false } };
 
 export default async function Leave({
   params, searchParams,

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Flow } from "@/components/flow/Flow";
 import { siteUrl } from "@/lib/site";
 
-export const metadata: Metadata = { title: "Upload Your Screenshots · Find Your Spotify Twin" };
+export const metadata: Metadata = { title: "Upload Your Screenshots · Find Your Audio Twin" };
 
 export default function Start() {
   return (

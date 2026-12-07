@@ -9,7 +9,7 @@ import { siteUrl } from "@/lib/site";
 import { reportMatch } from "../../actions";
 
 export const dynamic = "force-dynamic";
-export const metadata: Metadata = { title: "Your Status · Find Your Spotify Twin", robots: { index: false } };
+export const metadata: Metadata = { title: "Your Status · Find Your Audio Twin", robots: { index: false } };
 
 export default async function StatusPage({ params }: { params: Promise<{ token: string }> }) {
   const { token } = await params;
