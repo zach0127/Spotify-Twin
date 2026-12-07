@@ -47,8 +47,8 @@ export function Flow({ shareUrl }: { shareUrl: string }) {
     window.scrollTo({ top: 0 });
   };
 
-  const checkTwin = (to: Stage) => {
-    const e = validateTwin(twin);
+  const checkTwin = (to: Stage, mode: "confirm" | "manual" = "confirm") => {
+    const e = validateTwin(twin, mode);
     setTwinErrors(e);
     if (Object.keys(e).length === 0) go(to);
   };
@@ -89,9 +89,9 @@ export function Flow({ shareUrl }: { shareUrl: string }) {
         <>
           <Steps step={1} />
           <Title main="Enter It Yourself." dim="Copy It From Your Wrapped." />
-          <div className="overline">Near, age and star sign are required</div>
+          <div className="overline">All fields required</div>
           <TwinForm key="manual" mode="manual" value={twin} onChange={setTwin} errors={twinErrors} />
-          <button className="btn full" onClick={() => { setOriginal(undefined); checkTwin("about"); }}>Next →</button>
+          <button className="btn full" onClick={() => { setOriginal(undefined); checkTwin("about", "manual"); }}>Next →</button>
           <p className="link-row">Have the screenshots after all? <button className="link" onClick={() => go("upload")}>Upload Them Instead</button></p>
         </>
       )}

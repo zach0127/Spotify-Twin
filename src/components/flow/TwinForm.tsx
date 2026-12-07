@@ -13,8 +13,15 @@ const LABELS: Record<Key, string> = {
 };
 const ORDER: Key[] = ["near", "age", "starSign", "listens", "joined", "genre", "artists"];
 
-export function validateTwin(t: TwinData): TwinErrors {
+export function validateTwin(t: TwinData, mode: "confirm" | "manual" = "confirm"): TwinErrors {
   const e: TwinErrors = {};
+  if (mode === "manual") {
+    // Typing it in by hand: every field on the slides is required.
+    if (!t.listens) e.listens = "Required";
+    if (!t.joinedMonth || !t.joinedYear) e.joined = !t.joinedMonth && !t.joinedYear ? "Required" : "Pick month and year";
+    if (!t.genre.trim()) e.genre = "Required";
+    if (!t.artists.length) e.artists = "Add at least one artist";
+  }
   if (!t.city.trim() || !t.country) e.near = !t.city.trim() ? "Add the city" : "Pick the country";
   if (!t.age || t.age < 10 || t.age > 110) e.age = "Required";
   if (!t.starSign) e.starSign = "Required";
@@ -58,7 +65,6 @@ export function TwinForm({
           <div className="frow" key={k}>
             <span className="lbl">
               {LABELS[k]}
-              {mode === "manual" && (k === "listens" || k === "genre" || k === "artists" || k === "joined") && <span className="opt">(Optional)</span>}
             </span>
             <div className="val">
               {isEditing ? (
@@ -142,15 +148,16 @@ function Editor({ k, value, set, error, autoFocus }: { k: Key; value: TwinData; 
     case "genre":
       return (
         <div className="field">
-          <input className="input" placeholder="e.g. Art Pop" value={value.genre} autoFocus={autoFocus} onChange={(e) => set({ genre: e.target.value })} aria-label="Shared top genre" />
+          <input className={cls("input")} placeholder="e.g. Art Pop" value={value.genre} autoFocus={autoFocus} onChange={(e) => set({ genre: e.target.value })} aria-label="Shared top genre" />
+          {error && <span className="err-msg">{error}</span>}
         </div>
       );
     case "artists":
-      return <ArtistInput artists={value.artists} onChange={(artists) => set({ artists })} />;
+      return <ArtistInput artists={value.artists} onChange={(artists) => set({ artists })} error={error} />;
   }
 }
 
-function ArtistInput({ artists, onChange }: { artists: string[]; onChange: (a: string[]) => void }) {
+function ArtistInput({ artists, onChange, error }: { artists: string[]; onChange: (a: string[]) => void; error?: string }) {
   const [draft, setDraft] = useState("");
   const add = (text = draft) => {
     const name = text.trim().replace(/,$/, "").trim();
@@ -170,8 +177,8 @@ function ArtistInput({ artists, onChange }: { artists: string[]; onChange: (a: s
         </span>
       )}
       <input
-        className="input chip-input"
-        placeholder="Add artists"
+        className={`input chip-input${error ? " err" : ""}`}
+        placeholder={error ?? "Add artists"}
         value={draft}
         aria-label="Artists you have in common"
         onChange={(e) => (e.target.value.endsWith(",") ? add(e.target.value) : setDraft(e.target.value))}
