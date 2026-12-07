@@ -15,8 +15,7 @@ function shell(opts: { overline: string; emoji: string; title: string; subtitle:
 <body style="margin:0;padding:0;background:#262626;font-family:${FONT};">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#262626;padding:32px 12px;"><tr><td align="center">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:520px;background:#1b1b1b;border-radius:16px;"><tr><td style="padding:40px 32px;">
-  <div style="font-size:20px;font-weight:700;color:#ffffff;letter-spacing:-0.5px;">twin<span style="color:#9fa0f4;">.</span></div>
-  <div style="margin-top:28px;font-size:11px;letter-spacing:1px;text-transform:uppercase;color:#9a9a9a;"><span style="color:#9fa0f4;">&#9679;</span>&nbsp; ${opts.overline}</div>
+  <div style="font-size:11px;letter-spacing:1px;text-transform:uppercase;color:#9a9a9a;"><span style="color:#9fa0f4;">&#9679;</span>&nbsp; ${opts.overline}</div>
   <div style="margin-top:14px;font-size:36px;line-height:1;">${opts.emoji}</div>
   <div style="margin-top:10px;font-size:32px;line-height:1.08;font-weight:700;letter-spacing:-1px;color:#ffffff;">${opts.title}<br><span style="color:#5e5e5e;">${opts.subtitle}</span></div>
   ${opts.body}
@@ -54,7 +53,7 @@ async function send(to: Person, subject: string, html: string) {
   }
   const resend = new Resend(process.env.RESEND_API_KEY);
   const { error } = await resend.emails.send({
-    from: process.env.EMAIL_FROM || "twin. <onboarding@resend.dev>",
+    from: process.env.EMAIL_FROM || "onboarding@resend.dev",
     to: to.email,
     subject,
     html,
@@ -70,12 +69,12 @@ export async function sendStatusLink(p: Person) {
     emoji: "&#129776;",
     title: "Thanks, You're In.",
     subtitle: "Here's Your Status Link.",
-    body: `<p style="margin:20px 0 0;font-size:15px;line-height:1.5;color:#9a9a9a;">We're comparing your Wrapped with everyone else's. Save this email: open the link anytime to see if we've found your twin.</p>
+    body: `<p style="margin:20px 0 0;font-size:15px;line-height:1.5;color:#9a9a9a;">We'll email you once we find a match. Save this email: open the link anytime to check your status.</p>
       ${button(link, "Check My Status")}
       <p style="margin:18px 0 0;font-size:14px;color:#9a9a9a;text-align:center;">This link is just for you, so please don't share it.</p>`,
     footer: `Didn't sign up? Ignore this email &middot; <a href="${siteUrl()}/u/${p.token}" style="color:#ffffff;">Unsubscribe</a>`,
   });
-  await send(p, "Your Spotify twin status link", html);
+  await send(p, "Your status link", html);
 }
 
 export async function sendMatchFound(p: Person, twin: Person) {
@@ -85,12 +84,12 @@ export async function sendMatchFound(p: Person, twin: Person) {
   const html = shell({
     overline: "Match found",
     emoji: "&#127881;",
-    title: "We Found Your Twin!",
+    title: "We Found Your Match!",
     subtitle: hi,
     body: `${artistsCard(artists, p.twin_genre)}
       ${button(link, "See Who It Is")}
       <p style="margin:18px 0 0;font-size:14px;line-height:1.5;color:#9a9a9a;text-align:center;">You both agreed to share contact when you signed up. This button signs you in, no password needed.</p>`,
     footer: `Not them? <a href="${link}#report" style="color:#ffffff;">Report This Match</a> &middot; <a href="${siteUrl()}/u/${p.token}" style="color:#ffffff;">Unsubscribe</a>`,
   });
-  await send(p, "We found your Spotify twin 🎉", html);
+  await send(p, "We found your match 🎉", html);
 }

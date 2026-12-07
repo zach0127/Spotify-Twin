@@ -115,8 +115,8 @@ export function Flow({ shareUrl }: { shareUrl: string }) {
           <div className="emoji" aria-hidden>🫶</div>
           <Title main="Thanks, You're In." dim="We'll Email You on a Match." />
           <div className="card solid stack">
-            <div className="card-title">We&apos;ve emailed you a link to check your status anytime.</div>
-            <p className="small" style={{ lineHeight: 1.5 }}>Meanwhile, share the link so more listeners join. The more people upload, the sooner you match.</p>
+            <div className="card-title">We&apos;ll email you once we find a match.</div>
+            <p className="small" style={{ lineHeight: 1.5 }}>We also sent you a link to check your status anytime. Meanwhile, share the link so more listeners join. The more people upload, the sooner you match.</p>
             <ShareBox url={shareUrl} />
           </div>
         </>
