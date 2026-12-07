@@ -78,7 +78,7 @@ export function Flow({ shareUrl }: { shareUrl: string }) {
   if (!ready) return null;
 
   return (
-    <div className="col">
+    <div className={stage === "done" ? "col done" : "col"}>
       {/* Kept mounted (just hidden) so Back from Confirm still shows the added screenshots. */}
       <div style={{ display: stage === "upload" ? "contents" : "none" }}>
         <Upload
